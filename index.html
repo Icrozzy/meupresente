@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pra Você ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --text: #4b1e2f;
+      --accent: #ff4d88;
+      --accent-dark: #d6336c;
+      --shadow: 0 20px 50px rgba(125, 28, 62, 0.18);
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #2a0f1a 0%, #14060d 55%, #0b0307 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.8s ease;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 77, 136, 0.18);
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-box,
+    .main-card {
+      width: min(900px, 100%);
+      border-radius: 28px;
+    }
+
+    .welcome-box {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      text-align: center;
+      animation: fadeUp 1s ease;
+    }
+    .next-section-box {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .story-card {
+      background: rgba(40, 14, 24, 0.78);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+    }
+    .letter-intro {
+      background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,240,245,0.88));
+      position: relative;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .envelope-base {
+      position: relative;
+      background: linear-gradient(180deg, #fff8fb, #ffe8f0);
+      border-radius: 26px;
+      padding: 30px 22px 22px;
+      box-shadow: 0 18px 45px rgba(125, 28, 62, 0.12);
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 170px;
+      background: linear-gradient(180deg, #ffd3e1, #ffc2d6);
+      clip-path: polygon(0 0, 100% 0, 50% 88%);
+      transform-origin: top center;
+      transition: transform 1.15s cubic-bezier(.2, .8, .2, 1), opacity .55s ease;
+      z-index: 3;
+      box-shadow: 0 8px 20px rgba(125, 28, 62, 0.08);
+    }
+
+    .letter-intro.opened .envelope-flap {
+      transform: rotateX(180deg);
+      opacity: 0.2;
+    }
+
+    .letter-envelope-decoration {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: floatLetter 2.8s ease-in-out infinite;
+      position: relative;
+      z-index: 4;
+    }
+
+    .letter-paper {
+      background: rgba(255, 252, 253, 0.95);
+      border-radius: 22px;
+      padding: 34px 26px;
+      max-width: 720px;
+      margin: 90px auto 0;
+      box-shadow:
+        inset 0 0 0 1px rgba(214, 51, 108, 0.08),
+        0 18px 40px rgba(125, 28, 62, 0.10);
+      position: relative;
+      z-index: 2;
+      transform: translateY(36px) scale(0.96);
+      opacity: 0.92;
+      transition: transform 1.05s cubic-bezier(.2, .8, .2, 1), opacity .7s ease;
+    }
+
+    .letter-intro.opened .letter-paper {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: rgba(214, 51, 108, 0.14);
+      box-shadow:
+        0 34px 0 rgba(214, 51, 108, 0.10),
+        0 68px 0 rgba(214, 51, 108, 0.08);
+      pointer-events: none;
+    }
+
+    .letter-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 77, 136, 0.12);
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+      font-weight: bold;
+    }
+
+    .welcome-box h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      margin-bottom: 14px;
+    }
+
+    .welcome-box p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 650px;
+      margin: 0 auto 26px;
+    }
+
+    .btn {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+      box-shadow: 0 10px 25px rgba(214, 51, 108, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn:disabled {
+      opacity: 0.8;
+      cursor: default;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .main-card {
+      padding: 24px;
+      animation: fadeUp .8s ease;
+      background: rgba(40, 14, 24, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 20px 10px 30px;
+      color: #fff7fa;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-size: 1.05rem;
+      color: rgba(255, 247, 250, 0.88);
+    }
+
+    .music-box {
+      margin: 24px auto 0;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .music-note {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      color: rgba(255, 247, 250, 0.75);
+    }
+
+    .photo-reveal-scene {
+      position: relative;
+      margin-top: 22px;
+      min-height: 780px;
+      border-radius: 30px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.08), rgba(0,0,0,0.18));
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .photo-reveal-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 192, 203, 0.10), transparent 60%);
+      pointer-events: none;
+    }
+
+    .photo-reveal-note {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.76);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      z-index: 1;
+      text-align: center;
+      width: calc(100% - 40px);
+    }
+
+    .gallery {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 780px;
+    }
+
+    .photo-card {
+      position: absolute;
+      width: min(260px, 44vw);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 10px;
+      padding: 10px 10px 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.26);
+      transition: transform .55s ease, opacity .8s ease;
+      opacity: 0;
+      transform: translateY(-120px) scale(0.75) rotate(-8deg);
+    }
+
+    .photo-card.show {
+      opacity: 1;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.03) rotate(0deg) !important;
+      z-index: 20;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .photo-card p {
+      padding-top: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #5a2336;
+      font-size: 0.98rem;
+    }
+
+    .letter {
+      margin-top: 26px;
+      background: rgba(255,255,255,0.82);
+      border-radius: 24px;
+      padding: 24px;
+      line-height: 1.8;
+      box-shadow: 0 10px 24px rgba(75, 30, 47, 0.08);
+    }
+
+    .letter h3 {
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-weight: bold;
+      color: var(--accent-dark);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatLetter {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+    @media (max-width: 640px) {
+      .welcome-box,
+      .main-card {
+        border-radius: 22px;
+      }
+
+      .photo-reveal-scene,
+      .gallery {
+        min-height: 980px;
+      }
+
+      .photo-card {
+        width: min(240px, 72vw);
+      }
+
+      .photo-card img {
+        height: 220px;
+      }
+
+      .letter-paper {
+        margin-top: 80px;
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <section class="screen" id="welcomeScreen">
+    <div class="welcome-box letter-intro" id="letterIntro">
+      <div class="envelope-wrap">
+        <div class="envelope-base">
+          <div class="envelope-flap"></div>
+          <div class="letter-envelope-decoration">💌</div>
+
+          <div class="letter-paper">
+            <span class="letter-tag">Um presentinho pra você</span>
+            <h1>Oi, minha formiguinha! ❤️</h1>
+            <p>
+              Você não esperava por essa, Admita... Não achou que eu iria perder essa oportunidade de te dar presente, Não é?
+            </p>
+            <p>
+              Sei que é besteira, Mas fiz do fundo do meu coração, pensando em você, Espero que goste...
+            </p>
+            <button class="btn" id="enterBtn">Abrir a carta ✨</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="mainScreen">
+    <div class="main-card">
+      <div class="hero">
+        <h2>Es a arte mais bela em meu museu</h2>
+        <p>
+          Juntei algumas de nossas fotos para que você possa lembrar de alguns momentos nossos, Nossas memorias juntas, Compartilhadas pela emoção.
+        </p>
+
+        <div class="music-box">
+          <button class="btn" id="musicBtn">Tocar nossa música 🎵</button>
+          <span class="music-note">Não poderia esquecer a primeira musica que te dediquei...</span>
+        </div>
+      </div>
+
+      <div class="photo-reveal-scene">
+        <div class="photo-reveal-glow"></div>
+        <div class="photo-reveal-note">Alguns dos nossos momentos mais bonitos ✨</div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+
+      <div class="next-section-box">
+        <button class="btn" id="nextSectionBtn">Continuar nossa história 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="messageScreen">
+    <div class="main-card story-card">
+      <div class="hero">
+        <h2>Ainda não acabou...</h2>
+        <p>
+          Selecionei essas fotos por serem especiais pra mim e trazer bons momentos. Eu sempre estarei com você, Independente do que acontecer, Independente de tudo que aconteça.
+          Eu quero que saiba que es a estrela mais bela em meu céu, E que quero sempre nutrir esse amor que sinto por ti.
+        </p>
+      </div>
+
+      <div class="letter">
+        <h3>Só pra te lembrar...</h3>
+        <p>
+          Amor, Você sabe que não sou perfeito, Sou cheio de defeitos, Mas estou sempre tentando mudar, Embora eu não demonstre isso, Estou sempre tentando ser melhor por você.
+          Tenho muita sorte por te ter ao meu lado, Todo dia sou grato por poder te chamar de meu amor. Nunca se esqueça que não es somente qualquer uma, Tu es a unica que mudou meu ver, Meu relacionamento mais duradouro, Meu maior e primeiro amor verdadeiro.
+          Continue sempre sendo essa mulher incrivel que você é, Eu te amo mais do que qualquer coisa, Minha Formiguinha...
+        </p>
+        <p>
+          Feliz dia das mulheres, Meu amor, E Feliz "nós" para sempre.
+        </p>
+        <p class="signature">Com amor, Seu Ícaro (Sua dorzinha de cabeça favorita)❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <audio id="bgMusic" loop>
+    <source src="musica.mp3" type="audio/mpeg" />
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    const photos = [
+      { src: "foto1.jpeg", caption: "Quando estavamos jogando Mario Kart" },
+      { src: "foto2.jpeg", caption: "Quando fui te ver na praia" },
+      { src: "foto3.jpeg", caption: "Quando fomos ver o Nascer do Sol" },
+      { src: "foto4.jpeg", caption: "Quando estavamos indo pra casa" }
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const letterIntro = document.getElementById('letterIntro');
+    const mainScreen = document.getElementById('mainScreen');
+    const messageScreen = document.getElementById('messageScreen');
+    const enterBtn = document.getElementById('enterBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const nextSectionBtn = document.getElementById('nextSectionBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    photos.forEach((photo, index) => {
+      const card = document.createElement("div");
+      card.className = "photo-card";
+
+      const rotations = [-14, -9, -6, -3, 3, 6, 9, 14];
+      const randomRotate = rotations[Math.floor(Math.random() * rotations.length)];
+
+      const positions = [
+        { top: "70px", left: "8%" },
+        { top: "120px", left: "52%" },
+        { top: "360px", left: "14%" },
+        { top: "430px", left: "56%" },
+        { top: "220px", left: "30%" },
+        { top: "540px", left: "28%" }
+      ];
+
+      const pos = positions[index % positions.length];
+      card.style.top = pos.top;
+      card.style.left = pos.left;
+
+      card.innerHTML = `
+        <img src="${photo.src}" alt="Foto especial" />
+        <p>${photo.caption}</p>
+      `;
+
+      gallery.appendChild(card);
+
+      setTimeout(() => {
+        card.classList.add("show");
+        card.style.transform = `translateY(0) scale(1) rotate(${randomRotate}deg)`;
+      }, 700 + index * 650);
+    });
+
+    enterBtn.addEventListener("click", () => {
+      letterIntro.classList.add("opened");
+      enterBtn.disabled = true;
+      enterBtn.textContent = "Abrindo... 💖";
+
+      setTimeout(async () => {
+        welcomeScreen.classList.add("hidden");
+        mainScreen.classList.remove("hidden");
+        createBurstHearts(18);
+
+        try {
+          await bgMusic.play();
+          musicBtn.textContent = "Pausar música ⏸️";
+          isPlaying = true;
+        } catch (error) {
+          console.log("A música não iniciou automaticamente.");
+        }
+      }, 1350);
+    });
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (!isPlaying) {
+          await bgMusic.play();
+          musicBtn.textContent = "Pausar música ⏸️";
+          isPlaying = true;
+        } else {
+          bgMusic.pause();
+          musicBtn.textContent = "Tocar nossa música 🎵";
+          isPlaying = false;
+        }
+      } catch (error) {
+        alert("Não consegui tocar a música. Verifique se o arquivo musica.mp3 está na mesma pasta do site.");
+      }
+    });
+    nextSectionBtn.addEventListener('click', () => {
+      mainScreen.classList.add('hidden');
+      messageScreen.classList.remove('hidden');
+      createBurstHearts(12);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 12 + Math.random() * 28 + "px";
+      heart.style.animationDuration = 5 + Math.random() * 6 + "s";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 11000);
+    }
+
+    function createBurstHearts(amount = 10) {
+      for (let i = 0; i < amount; i++) {
+        setTimeout(createHeart, i * 140);
+      }
+    }
+
+    setInterval(createHeart, 900);
+  </script>
+</body>
+</html>
